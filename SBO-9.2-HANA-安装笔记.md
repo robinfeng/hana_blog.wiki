@@ -263,3 +263,7 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 重新启动 HANA 服务
 
 * SUSE 服务器报错: The volume "Filesystem root" has only 0 bytes disk space remaining.
+
+---
+
+2016.3.25 Shanghai
