@@ -4,9 +4,12 @@
 ## 下载安装文件
 
 * 下载 SUSE Linux Enterprise 11 64 bit
+
 用浏览器访问 https://www.suse.com/slesb1hana, 下载 SUSE Linux Enterprise 11 64 bit 安装镜像 ISO 文件 (SLES11_SP3_B1.x86_64–1.0.31.preload.iso). 
 
-* 从 [SAP ONE Support Launchpad](https://launchpad.support.sap.com/#/softwarecenter), 下载 SAP 9.2 for HANA 及相关工具:
+* 下载 SAP 9.2 for HANA 及相关工具
+
+用浏览器访问 [SAP ONE Support Launchpad](https://launchpad.support.sap.com/#/softwarecenter):
 	- 安装与升级 > By Alphabetical Index (A-Z) > B > SAP B1 ANALYTICS ON SAP HANA > 下载 > SAP B1 ANALYTICS 1.2 ON HANA > 下载 > INSTALLTION: 51050558
 
 	- 安装与升级 > By Alphabetical Index (A-Z) > B > SAP BUSINESS ONE PRODUCTS > SAP B1 VERSION FOR SAP HANA > 下载
