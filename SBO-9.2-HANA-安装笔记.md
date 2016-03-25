@@ -182,8 +182,9 @@ hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT # ./hdbsetup
 hana-demo1:/hana/DATA_UNITS # cd Product_920.003.00_CD_1442273_HANA
 hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/ServerComponents # chmod +x install
 hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/ServerComponents # ./install
-
 ```
+
+>
 
 | | |
 |---|---|
