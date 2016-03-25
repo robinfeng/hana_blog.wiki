@@ -11,9 +11,9 @@
 
 用浏览器访问 [SAP ONE Support Launchpad](https://launchpad.support.sap.com/#/softwarecenter):
 
-	- 安装与升级 > By Alphabetical Index (A-Z) > B > SAP B1 ANALYTICS ON SAP HANA > 下载 > SAP B1 ANALYTICS 1.2 ON HANA > 下载 > INSTALLTION: 51050558
+- 安装与升级 > By Alphabetical Index (A-Z) > B > SAP B1 ANALYTICS ON SAP HANA > 下载 > SAP B1 ANALYTICS 1.2 ON HANA > 下载 > INSTALLTION: 51050558
 
-	- 安装与升级 > By Alphabetical Index (A-Z) > B > SAP BUSINESS ONE PRODUCTS > SAP B1 VERSION FOR SAP HANA > 下载
+- 安装与升级 > By Alphabetical Index (A-Z) > B > SAP BUSINESS ONE PRODUCTS > SAP B1 VERSION FOR SAP HANA > 下载
 		- SAP B1 9.2 for HANA > 下载
 			- INSTALLTION: 51050324 (51050324_1, 51050324_2)
 		- SAP B1 9.2 for HANA > 下载 > SAP HANA PLATFORM EDIT. 1.0 FOR B1 > 下载
