@@ -1,9 +1,9 @@
 
-SAP Business One 9.2 for HANA 安装笔记
+# SAP Business One 9.2 for HANA 安装笔记
 
 ---
 
-# 目录
+## 目录
 
 * [下载安装文件][download-files]
 * [安装 VMware][Install-VMWare]
