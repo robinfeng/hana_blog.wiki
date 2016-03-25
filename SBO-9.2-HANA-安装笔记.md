@@ -39,7 +39,7 @@
 
 				- WINDOWS ON X64 64BIT:  HANA_STUDIO100_102_5-70000740.SAR
 
-	- 支持包与补丁 > By Alphabetical Index (A-Z) > SAPCAR > SAPCAR 7.21
+- 支持包与补丁 > By Alphabetical Index (A-Z) > SAPCAR > SAPCAR 7.21
 
 		- LINUX ON X86_64 64BIT:  SAPCAR_617-80000935.EXE
 
