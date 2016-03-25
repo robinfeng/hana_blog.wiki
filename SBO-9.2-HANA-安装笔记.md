@@ -1,7 +1,20 @@
 
+SAP Business One 9.2 for HANA 安装笔记
+
 ---
 
-## 下载安装文件
+# 目录
+
+* [下载安装文件][download-files]
+* [安装 VMware][Install-VMWare]
+* [安装 SUSE Linux Enterprise 11 64 bit][Install-SUSE-Linux-11]
+* [安装 Windows Server][Install-Windows-Server]
+* [申请许可证][Apply-License]
+* [遇到过的问题][Install-Issues]
+
+---
+
+## 下载安装文件 [download-files]
 
 * 下载 SUSE Linux Enterprise 11 64 bit
 
@@ -47,11 +60,12 @@
 
 		- WINDOWS ON X64 64BIT:  SAPCAR_617-80000938.EXE
 
-说明: 可以根据你所安装的环境, 自行下载相应的版本.
+> **注意**
+> 可以根据你所安装的环境, 自行下载相应的版本.
 
 ---
 
-## 安装 VMware 
+## 安装 VMware [Install-VMWare]
 
 VMware Workstation 12 Pro, 并为 SUSE 虚拟机设置:
 
@@ -64,7 +78,7 @@ VMware Workstation 12 Pro, 并为 SUSE 虚拟机设置:
 
 ---
 
-## 安装 SUSE Linux Enterprise 11 64 bit
+## 安装 SUSE Linux Enterprise 11 64 bit [Install-SUSE-Linux-11]
 
 使用 ISO 映像文件 **SLES11_SP3_B1.x86_64-1.0.31.preload.iso**
 
@@ -204,7 +218,8 @@ hana-demo1:/hana/DATA_UNITS/SAP_HANA_STUDIO # chmod +x ./instruntime/sdbrun
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_STUDIO # ./hdbsetup
 ```
 
-* 可选: 手工启动 HANA 服务
+> **可选**
+> 手工启动 HANA 服务
 
 ```
 # su - db1adm
@@ -213,15 +228,18 @@ hana-demo1:/usr/sap/DB1/HDB00> HDB start
 
 ---
 
-## 在 Windows Server 上, 安装 SAP B1 9.2 for HANA
+## 安装 Windows Server [Install-Windows-Server]
 
+在 Windows Server 上, 安装 SAP B1 9.2 for HANA.
 将 51050324 解压缩后, 再将 Product_920.003.00_CD_1442273_HANA.rar 解压至 F:\B1_9.2_onHANA\51050324
 
 * JDK 1.6 / 1.7
 http://www.oracle.com/technetwork/java/javase/archive-139210.html
 
 * HANA Client (32 bit/ 64 bit)
-注意: 32 位和 64 位两个版本都要安装
+
+> **注意**
+> 32 位和 64 位两个版本都要安装
 
 * HANA Studio
 
@@ -235,7 +253,9 @@ F:\B1_9.2_onHANA\51050324\Setup.exe
 
 ---
 
-## SAP HANA 许可证
+## 申请许可证 [Apply-License]
+
+### SAP HANA 许可证
 
 * 删除当前的临时 HANA 许可证
 SAP HANA Studio > DB1 > 右键菜单 > Properties >> License
@@ -249,13 +269,13 @@ SAP HANA Studio > DB1 > 右键菜单 > Properties >> License
 SAP HANA Studio > DB1 > 右键菜单 > Stop...
 SAP HANA Studio > DB1 > 右键菜单 > Start...
 
-## SAP B1 许可证
+### SAP B1 许可证
 
 打开浏览器访问 https://192.168.1.44:40000/LicenseControCenter/ (大小写敏感)
 
 ---
 
-## 遇到过的问题
+## 遇到过的问题 [Install-Issues]
 
 * 无法连接许可证服务器，请输入有效密码
 需要安装 32 位客户端: HANA_CLIENT100_102_5-70000782.SAR
