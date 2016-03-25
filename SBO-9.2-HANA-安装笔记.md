@@ -142,10 +142,12 @@ hana-demo1:/hana/DATA_UNITS/SAP_HANA_DATABASE # chmod +x ./instruntime/sdbrun
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_DATABASE # ./hdbsetup
 ```
 
-SID: DB1
-Instance Number: 00
-Instance Directory: /usr/sap/DB1/HDB00
-Version: 1.00.102.05.1455873859
+| | |
+|---|---|
+|SID| DB1|
+|Instance Number| 00|
+|Instance Directory| /usr/sap/DB1/HDB00|
+|Version| 1.00.102.05.1455873859|
 
 * 2 安装 SAP_HANA_AFL
 
@@ -173,10 +175,13 @@ hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/Se
 hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/ServerComponents # ./install
 
 ```
-Database server for SLD: 
-SAP HANA Server: localhost
-Port: 30115
-SLD Schema name: SLDData
+
+| | |
+|---|---|
+|Database server for SLD| |
+|SAP HANA Server| localhost|
+|Port| 30115|
+|SLD Schema name| SLDData|
 
 Warning: The script server is not running. Start the script server before proceeding (see the Administrator's Guid for details)
 
