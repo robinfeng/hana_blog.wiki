@@ -11,7 +11,9 @@
 * [安装 Windows Server][Install-Windows-Server]
 * [申请许可证][Apply-License]
 * [遇到过的问题][Install-Issues]
-
+* [安装截屏 SUSE][SUSE-ScreenShot]
+* [安装截屏 Windows][Windows-ScreenShot]
+ 
 ---
 
 ## 下载安装文件 [download-files]
@@ -198,8 +200,6 @@ hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/Se
 hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/ServerComponents # ./install
 ```
 
-> !!!
-
 | | |
 |---|---|
 |Database server for SLD| |
@@ -218,7 +218,12 @@ hana-demo1:/hana/DATA_UNITS/SAP_HANA_STUDIO # chmod +x ./instruntime/sdbrun
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_STUDIO # ./hdbsetup
 ```
 
-> **可选**
+* 6 启动 SUSE 下的 HANA 及 SBO 相关服务
+
+Computer > YaST > 
+
+
+**可选**
 > 手工启动 HANA 服务
 
 ```
@@ -230,6 +235,11 @@ hana-demo1:/usr/sap/DB1/HDB00> HDB start
 
 ## 安装 Windows Server [Install-Windows-Server]
 
+### 安装 HANA Client for Windows
+
+
+
+### 安装 SAP B1 9.2 for HANA
 在 Windows Server 上, 安装 SAP B1 9.2 for HANA.
 将 51050324 解压缩后, 再将 Product_920.003.00_CD_1442273_HANA.rar 解压至 F:\B1_9.2_onHANA\51050324
 
@@ -271,7 +281,127 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 
 ### SAP B1 许可证
 
-打开浏览器访问 https://192.168.1.44:40000/LicenseControCenter/ (大小写敏感)
+打开浏览器访问 https://192.168.1.44:40000/LicenseControCenter/ (大小写敏感), 以 B1SiteUser 用户登录, 申请 SAP B1 许可证.
+
+---
+
+## 设置 HANA Studio 客户端
+
+
+---
+
+## 安装过程截屏 (SUSE Linux) [SUSE-ScreenShot]
+
+![title](10-SUSE_Install/SUSE_Install_01.jpg)
+![title](10-SUSE_Install/SUSE_Install_02.jpg)
+![title](10-SUSE_Install/SUSE_Install_03.jpg)
+![title](10-SUSE_Install/SUSE_Install_04.jpg)
+![title](10-SUSE_Install/SUSE_Install_05.jpg)
+![title](10-SUSE_Install/SUSE_Install_06.jpg)
+![title](10-SUSE_Install/SUSE_Install_07.jpg)
+![title](10-SUSE_Install/SUSE_Install_08.jpg)
+![title](10-SUSE_Install/SUSE_Install_09.jpg)
+![title](10-SUSE_Install/SUSE_Install_10.jpg)
+![title](10-SUSE_Install/SUSE_Install_11.jpg)
+![title](10-SUSE_Install/SUSE_Install_12.jpg)
+![title](10-SUSE_Install/SUSE_Install_13.jpg)
+![title](10-SUSE_Install/SUSE_Install_14.jpg)
+![title](10-SUSE_Install/SUSE_Install_15.jpg)
+![title](10-SUSE_Install/SUSE_Install_16.jpg)
+![title](10-SUSE_Install/SUSE_Install_17.jpg)
+![title](10-SUSE_Install/SUSE_Install_18.jpg)
+![title](10-SUSE_Install/SUSE_Install_19.jpg)
+![title](10-SUSE_Install/SUSE_Install_20.jpg)
+![title](10-SUSE_Install/SUSE_Install_21.jpg)
+![title](10-SUSE_Install/SUSE_Install_22.jpg)
+![title](10-SUSE_Install/SUSE_Install_23.jpg)
+![title](10-SUSE_Install/SUSE_Install_24.jpg)
+![title](10-SUSE_Install/SUSE_Install_25.jpg)
+
+---
+
+![title](20-HANA_PLATFORM/10-Preparation/DNS%20Configuration_01.png)
+![title](20-HANA_PLATFORM/10-Preparation/DNS%20Configuration_02.png) 
+![title](20-HANA_PLATFORM/10-Preparation/DNS%20Configuration_03.png) 
+
+---
+
+![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-01.jpg) 
+![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-02.jpg) 
+![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-03.jpg) 
+![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-04.jpg) 
+![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-05.jpg) 
+![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-06.jpg) 
+![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-07.jpg)
+
+---
+
+![title](20-HANA_PLATFORM/2010-HDB_CLIENTONSERVER_LINUX_X86_64/HANA-CLIENT-INSTALL-01.jpg)
+![title](20-HANA_PLATFORM/2010-HDB_CLIENTONSERVER_LINUX_X86_64/HANA-CLIENT-INSTALL-02.jpg) 
+
+---
+
+![title](20-HANA_PLATFORM/AFL/AFL_01.png)
+![title](20-HANA_PLATFORM/AFL/AFL_02.png) 
+
+---
+
+![title](20-HANA_PLATFORM/Studio/Studio-01.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-02.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-03.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-04.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-05.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-06.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-07.jpg)
+![title](20-HANA_PLATFORM/Studio/Studio-08.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-09.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-10.jpg) 
+![title](20-HANA_PLATFORM/Studio/Studio-11.jpg)
+
+---
+
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_01.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_02.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_03.jpg)
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_04.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_05.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_06.jpg)
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_07.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_08.jpg)
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_09.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_10.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_11.jpg)
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_12.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_13.jpg)
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_14.jpg) 
+![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_15.jpg)
+
+---
+
+## 安装过程截屏 (Windows Server) [Windows-ScreenShot]
+
+![title](30-WINDOW_SERVER_SBO9.2/3010-HANA_Client_WINDOWS/3010-HANA-CLIENT-WINDOWS_01.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3010-HANA_Client_WINDOWS/3010-HANA-CLIENT-WINDOWS_02.png)
+
+---
+
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_01.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_02.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_03.png)
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_04.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_05.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_06.png)
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_07.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_08.png)
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_09.png)
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_10.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_11.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_12.png)
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_13.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_14.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_15.png)
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_16.png) 
+![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_17.png)
 
 ---
 
@@ -284,6 +414,9 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 重新启动 HANA 服务
 
 * SUSE 服务器报错: The volume "Filesystem root" has only 0 bytes disk space remaining.
+
+* 登录 SBO 出现错误: {"status":"-1","message":"AUTHEN_FAILED"}
+
 
 ---
 
