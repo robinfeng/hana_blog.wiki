@@ -403,6 +403,9 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 ![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_16.png) 
 ![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_17.png)
 
+
+注意：
+1、若客户机需要通过服务器名连接SAP HANA Studio，必须先配置HOST文件。C:\Windows\System32\drivers\etc
 ---
 
 ## 遇到过的问题 [Install-Issues]
