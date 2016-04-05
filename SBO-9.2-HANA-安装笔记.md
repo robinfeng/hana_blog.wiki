@@ -41,6 +41,8 @@
 			- SAP HANA CLIENT 1.0 FOR B1: 
 
 				- LINUX SUSE ON X86_64 64BIT:  HANA_CLIENT100_102_5-70000737.SAR
+				
+				- Linux SUSE on IA32 32bit:  HANA_CLIENT100_102_5-70000784.SAR
 
 				- WINDOWS SERVER ON X64 64BIT:  HANA_CLIENT100_102_5-70000783.SAR
 
@@ -121,6 +123,11 @@ VMware Workstation 12 Pro, 并为 SUSE 虚拟机设置:
 路径: Computer > YaST > System Services (Runlevel)
 找到 smb, 点击 Enable
 
+### 调整 SUSE 服务器时间
+
+> 重要:
+> 调整 SUSE 服务器时间, 确保其与其它服务器的时间差异小于 180秒
+
 ### HANA for SUSE 安装
 
 * 将下载文件复制到 SUSE 的 /hana/DATA_UNITS 目录中, 如下:
@@ -172,8 +179,34 @@ hana-demo1:/hana/DATA_UNITS/SAP_HANA_DATABASE # ./hdbsetup
 |SID| DB1|
 |Instance Number| 00|
 |Instance Directory| /usr/sap/DB1/HDB00|
+|Database Mode|single_container|
+|System Usage|development|
+|SA Home Directory|/usr/sap/DB1/home|
+|SA User ID|1000|
+|SA Login Shell|/bin/sh|
+|ID of User Group(sapsys)|79|
+|Location of Data Volumes|/hana/shared/DB1/global/hdb/data|
+|Location of Log Volumes|/hana/shared/DB1/global/hdb/log|
+|Restrict maximum memory allocation?|n|
 |Version| 1.00.102.05.1455873859|
 
+```
+Summary before execution:
+   Installation Path: /hana/shared
+   SAP HANA System ID: DB1
+   Instance Number: 00
+   Database Mode: single_container
+   System Usage: development
+   System Administrator Home Directory: /usr/sap/DB1/home
+   System Administrator Login Shell: /bin/sh
+   System Administrator User ID: 1000
+   ID of User Group (sapsys): 79
+   Location of Data Volumes: /hana/shared/DB1/global/hdb/data
+   Location of Log Volumes: /hana/shared/DB1/global/hdb/log
+   Local Host Name: hana-demo1
+   Restart instance after machine reboot?: Yes
+```
+ 
 * 2 安装 SAP_HANA_AFL
 
 ```
@@ -417,6 +450,9 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 
 * 登录 SBO 出现错误: {"status":"-1","message":"AUTHEN_FAILED"}
 
+* SUSE 服务器和 Windows 服务器的时间得保持同步, 差异不得大于 180 秒
+
+* 配置 Script server
 
 ---
 
