@@ -2,13 +2,14 @@
 
 [视频地址](https://www.youtube.com/watch?v=a0UeD0r4dqQ#t=1.240626511)
 
-Building Repository Roles
-Similar to the way that catalog objects now have a repository representation, roles have a similar artifact. In this exercise we will create roles using this new approach and grant this role to our workshop users.
+创建 Repository 角色
+类似的, 目录对象现在有一个 Repository 代表性, 角色也有类似的脚本。在这个练习中我们将使用这种新方法授予我们实验室用户的角色.
 
 ### 创建角色
 
 1. Project Explorer > Exercises >> New >> Other 
-.xsprivileges
+
+- .xsprivileges
 
 ```
 {
@@ -25,13 +26,11 @@ Similar to the way that catalog objects now have a repository representation, ro
 }
 ```
 
-提交，Exercises 右键 Team > Commit
-激活，Exercises 右键 Team > Activate
+2. Project Explorer > Exercises >> data >> New >> Other >> SAP HANA Development >> Role
 
-1. Project Explorer > Exercises >> data >> New >> Other >> SAP HANA Development >> Role
 - Container: /Exercises/data
 - Role name: workshopUser
-workshopUser.hdbrole 文件内容
+- workshopUser.hdbrole 文件内容
 
 ```
 role workshop.sessionx.01.data::workshopUser{
@@ -40,12 +39,14 @@ role workshop.sessionx.01.data::workshopUser{
 }
 ```
 
-1. 提交，Exercises 右键 Team > Commit
-2. 激活，Exercises 右键 Team > Activate
+- 提交，Exercises 右键 Team > Commit
+- 激活，Exercises 右键 Team > Activate
+
+3. Project Explorer > Exercises >> data >> New >> Other >> SAP HANA Development >> Role
 
 - Container: /Exercises/data
 - Role name: workshopAdmin
-workshopAdmin.hdbrole 文件内容
+- workshopAdmin.hdbrole 文件内容
 
 ```
 role workshop.sessionx.01.data::workshopAdmin
@@ -56,8 +57,8 @@ role workshop.sessionx.01.data::workshopAdmin
 }
 ```
 
-1. 提交，Exercises 右键 Team > Commit
-2. 激活，Exercises 右键 Team > Activate
+- 提交，Exercises 右键 Team > Commit
+- 激活，Exercises 右键 Team > Activate
 
 ### 检查角色
 

@@ -2,8 +2,8 @@
 
 [视频地址](https://www.youtube.com/watch?v=8jbuef7I70s)
 
-Creating Database Objects via the Repository
-In the past, database objects could only be created via SQL directly in the database catalog. However this meant they couldn't be transported via delivery units like all other repository objects. As part of HANA Native Development, we now have tools to create database objects via a repository representation which generates the catalog objects upon activation.
+通过 Repository 创建数据库对象
+以前, 数据库对象只可以在数据库 Catalog 中通过 SQL 语句创建. 这就意味着它们不可以像其它 Repository 对象一样, 通过 Delivery Unit 传输. 作为 HANA Native 开发的一部分, 我们现在有工具通过 Repository 创建数据库对象.
 
 ### 创建 Schema
 

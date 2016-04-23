@@ -4,10 +4,16 @@ Thomas Jung
 
 [视频地址](https://www.youtube.com/watch?v=eF_r74QCFsk&list=PLoc6uc3ML1JSzl5CQMw24ul0xe9OTG6pl&index=1)
 
-Setting up SAP HANA Studio and creating a Repository Workspace as well as an initial XS Project.
+设置 SAP HANA Studio 并创建一个 Repository Workspace 并初始化一个 XS Project.
 
 ### 设置 SAP HANA Studio
-1. Window > Preferences >> SAP HANA Development >> Repository Access Always commit changes before activation and check: Yes Browse: C:\Program Files\sap\hdbclient\regi.exe
+
+1. Window > Preferences >> SAP HANA Development >> Repository Access
+	- Always commit changes before activation and check: Yes
+	- Browse: C:\Program Files\sap\hdbclient\regi.exe
+
+> 译者, 在本人的测试版本无此选项
+
 2. Help > Help Contents
 
 ### 新建一个 System
