@@ -388,8 +388,26 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 ---
 
 ### 重启 Linux 下的 SAP Business One 服务
-如果以下的服务发生错误, 你需要重新启动 server tools:· SLD service· License service· SBO Mailer service· Analytics Platform service (SAP Business One analytics powered by SAP HANA) NoteFor release 8.82 as well as release 9.0 PL10 and lower, you can stop and start the analytics platform service using the following commands:o Stop:/etc/init.d/b1adstopo Start:/etc/init.d/b1adstartTo restart the server tools, log on to the Linux server as root or the <sid>adm user (for example, ndbadm) andthen run the following command:/etc/init.d/sapb1servertools restartIn addition, to stop or start the server tools, run the following commands respectively:· /etc/init.d/sapb1servertoolsstop 
+如果以下的服务发生错误, 你需要重新启动 server tools:
+* SLD service* License service* SBO Mailer service* Analytics Platform service (SAP Business One analytics powered by SAP HANA) 
+
+> 注意
+
+> 若为 8.82 版本或 9.0 PL10 之前版本, 可以使用以下方法停止和启动 Analytics Platform 服务:
+
+* Stop:/etc/init.d/b1adstop* Start:/etc/init.d/b1adstart
+
+以 root 用户登录至 Linux server 或 <sid>adm 用户 (例如, ndbadm) 然后运行以下命令, 重启 server tools:
+
+```/etc/init.d/sapb1servertools restart
+```
+
+另外, 运行以下命令, 停止或启动 server tools:
+
+```
+· /etc/init.d/sapb1servertoolsstop
 · /etc/init.d/sapb1servertoolsstart
+```
 
 ---
 
