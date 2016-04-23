@@ -1,5 +1,6 @@
-
 # SAP Business One 9.2 for HANA 安装笔记
+
+_感谢 Will Weng 的帮助_
 
 ---
 
@@ -10,10 +11,10 @@
 * [安装 SUSE Linux Enterprise 11 64 bit][Install-SUSE-Linux-11]
 * [安装 Windows Server][Install-Windows-Server]
 * [申请许可证][Apply-License]
-* [遇到过的问题][Install-Issues]
 * [安装截屏 SUSE][SUSE-ScreenShot]
 * [安装截屏 Windows][Windows-ScreenShot]
- 
+* [遇到过的问题][Install-Issues]
+
 ---
 
 ## 下载安装文件 [download-files]
@@ -115,6 +116,7 @@ VMware Workstation 12 Pro, 并为 SUSE 虚拟机设置:
 
 | | |
 |---|---|
+|Samba Server Type|Not a Domain Controller| 
 |Share Name|HANA_DATA_UNITS|
 |Share Type|Directory|
 |Share Path|/hana/DATA_UNITS|
@@ -122,6 +124,15 @@ VMware Workstation 12 Pro, 并为 SUSE 虚拟机设置:
 
 路径: Computer > YaST > System Services (Runlevel)
 找到 smb, 点击 Enable
+
+修改此目录的权限
+
+### 安装 zip 工具
+
+路径: Computer > YaST > Software Management
+搜索 zip, 并安装 zip 工具
+
+> 需要用到 SLES-11-SP3-DVD-x86_64-GM-DVD1.ISO
 
 ### 调整 SUSE 服务器时间
 
@@ -138,6 +149,7 @@ VMware Workstation 12 Pro, 并为 SUSE 虚拟机设置:
   - /HANA_SERVER100_102_5-70000738.SAR
   - /HANA_AFL100_102P_50-70000758.SAR
   - /HANA_CLIENT100_102_5-70000737.SAR
+  - /HANA_CLIENT100_102_5-70000784.SAR
   - /Product_920.003.00_CD_1442273_HANA.rar
 ```
 
@@ -145,9 +157,10 @@ VMware Workstation 12 Pro, 并为 SUSE 虚拟机设置:
 
 ```
 hana-demo1:/hana/DATA_UNITS # chmod 755 SAPCAR_617-80000935.EXE
-hana-demo1:/hana/DATA_UNITS # ./SAPCAR_617-80000935.EXE -manifest SIGNATURE.SMF -xvf HANA_SERVER100_102_5-70000738.SAR
-hana-demo1:/hana/DATA_UNITS # ./SAPCAR_617-80000935.EXE -manifest SIGNATURE.SMF -xvf HANA_AFL100_102P_50-70000758.SAR
-hana-demo1:/hana/DATA_UNITS # ./SAPCAR_617-80000935.EXE -manifest SIGNATURE.SMF -xvf HANA_CLIENT100_102_5-70000737.SAR
+hana-demo1:/hana/DATA_UNITS # ./SAPCAR_617-80000935.EXE -xvf HANA_SERVER100_102_5-70000738.SAR
+hana-demo1:/hana/DATA_UNITS # ./SAPCAR_617-80000935.EXE -xvf HANA_AFL100_102P_50-70000758.SAR
+hana-demo1:/hana/DATA_UNITS # ./SAPCAR_617-80000935.EXE -xvf HANA_CLIENT100_102_5-70000737.SAR
+hana-demo1:/hana/DATA_UNITS # ./SAPCAR_617-80000935.EXE -xvf HANA_CLIENT100_102_5-70000784.SAR
 ```
 
 * 将 Product_920.003.00_CD_1442273_HANA.rar 解压
@@ -157,122 +170,166 @@ hana-demo1:/hana/DATA_UNITS # ./SAPCAR_617-80000935.EXE -manifest SIGNATURE.SMF 
 ```
 - /DATA_UNITS
   - /SAP_HANA_AFL
-  - /SAP_HANA_DATABASE
-  - /SAP_HANA_CLIENT
+  - /SAP_HANA_DATABASE (来自于 HANA_SERVER100_102_5-70000738)
+  - /SAP_HANA_CLIENT_LINUX32
+  - /SAP_HANA_CLIENT_LINUX64
   - /SAP_HANA_STUDIO
   - /Product_920.003.00_CD_1442273_HANA
+  - /51050558-SAP_B1_ANALYTICS_ON_SAP_HANA
 ```
 
 ### 在 SUSE 上安装 SAP HANA PLATFORM EDIT.1.0 FOR B1
 
-* 1 安装 SAP_HANA_DATABASE
+* 1 安装 SAP_HANA_CLIENT 32bit/64bit
+
+```
+hana-demo1:/hana/DATA_UNITS # cd SAP_HANA_CLIENT_LINUX32
+hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT_LINUX32 # chmod +x hdbsetup
+hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT_LINUX32 # chmod +x ./instruntime/sdbrun
+hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT_LINUX32 # ./hdbinst
+```
+
+```
+hana-demo1:/hana/DATA_UNITS # cd SAP_HANA_CLIENT_LINUX64
+hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT_LINUX64 # chmod +x hdbsetup
+hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT_LINUX64 # chmod +x ./instruntime/sdbrun
+hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT_LINUX64 # ./hdbinst
+```
+
+* 2 安装 SAP_HANA_DATABASE
 
 ```
 hana-demo1:/hana/DATA_UNITS # cd SAP_HANA_DATABASE
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_DATABASE # chmod +x hdbsetup
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_DATABASE # chmod +x ./instruntime/sdbrun
-hana-demo1:/hana/DATA_UNITS/SAP_HANA_DATABASE # ./hdbsetup
+hana-demo1:/hana/DATA_UNITS/SAP_HANA_DATABASE # ./hdbinst
 ```
+
+* SID: DB1
+* Instance Number: 00
+* Instance Directory: /usr/sap/DB1/HDB00
+* Version: 1.00.102.05.1455873859
 
 | | |
 |---|---|
-|SID| DB1|
-|Instance Number| 00|
-|Instance Directory| /usr/sap/DB1/HDB00|
-|Database Mode|single_container|
-|System Usage|development|
-|SA Home Directory|/usr/sap/DB1/home|
-|SA User ID|1000|
-|SA Login Shell|/bin/sh|
+|Host Name|hana-demo1|
+|Installation Path|/hana/shared|
+|SAP HANA System ID|DB1|
+|Instance Number|00|
+|Database Mode|1 single_container|
+|System Usage|2 test|
+|System Administrator (db1adm)|q1w2e3Q!W@E#|
+|System Administrator Home Directory|/usr/sap/DB1/home|
+|System Administrator Login Shell|/bin/sh|
+|System Administrator User ID|1000|
 |ID of User Group(sapsys)|79|
 |Location of Data Volumes|/hana/shared/DB1/global/hdb/data|
 |Location of Log Volumes|/hana/shared/DB1/global/hdb/log|
 |Restrict maximum memory allocation?|n|
-|Version| 1.00.102.05.1455873859|
+|Database User (SYSTEM) Password|q1w2e3Q!W@E#|
+|Restart instance after machine reboot?|y|
 
-```
-Summary before execution:
-   Installation Path: /hana/shared
-   SAP HANA System ID: DB1
-   Instance Number: 00
-   Database Mode: single_container
-   System Usage: development
-   System Administrator Home Directory: /usr/sap/DB1/home
-   System Administrator Login Shell: /bin/sh
-   System Administrator User ID: 1000
-   ID of User Group (sapsys): 79
-   Location of Data Volumes: /hana/shared/DB1/global/hdb/data
-   Location of Log Volumes: /hana/shared/DB1/global/hdb/log
-   Local Host Name: hana-demo1
-   Restart instance after machine reboot?: Yes
-```
- 
-* 2 安装 SAP_HANA_AFL
-
-```
+* 3 安装 SAP_HANA_AFL
+```
 hana-demo1:/hana/DATA_UNITS # cd SAP_HANA_AFL
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_AFL # chmod +x hdbinst
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_AFL # chmod +x ./instruntime/sdbrun
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_AFL # ./hdbinst
 ```
 
-* 3 安装 SAP_HANA_CLIENT
-
-```
-hana-demo1:/hana/DATA_UNITS # cd SAP_HANA_CLIENT
-hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT # chmod +x hdbsetup
-hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT # chmod +x ./instruntime/sdbrun
-hana-demo1:/hana/DATA_UNITS/SAP_HANA_CLIENT # ./hdbsetup
-```
-
-* 4 安装 Product_920.003.00_CD_1442273_HANA
-
-```
-hana-demo1:/hana/DATA_UNITS # cd Product_920.003.00_CD_1442273_HANA
-hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/ServerComponents # chmod +x install
-hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/ServerComponents # ./install
-```
-
 | | |
 |---|---|
-|Database server for SLD| |
-|SAP HANA Server| localhost|
-|Port| 30115|
-|SLD Schema name| SLDData|
+|SAP HANA System ID| DB1|
 
-Warning: The script server is not running. Start the script server before proceeding (see the Administrator's Guid for details)
-
-* 5 安装 Studio
+* 4 安装 HANA Studio
 
 ```
 hana-demo1:/hana/DATA_UNITS # cd SAP_HANA_STUDIO
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_STUDIO # chmod +x hdbsetup
 hana-demo1:/hana/DATA_UNITS/SAP_HANA_STUDIO # chmod +x ./instruntime/sdbrun
-hana-demo1:/hana/DATA_UNITS/SAP_HANA_STUDIO # ./hdbsetup
+hana-demo1:/hana/DATA_UNITS/SAP_HANA_STUDIO # ./hdbinst
 ```
 
-* 6 启动 SUSE 下的 HANA 及 SBO 相关服务
+| | |
+|---|---|
+|Installation Path|/usr/sap/hdbstudio|
+|Select features to install|1 all All features|
 
-Computer > YaST > 
+* 5 配置 Script server
+	* 打开 HANA studio
+	* 打开 'Configuration' 页签
+	* 展开 'daemon.ini' 配置文件
+	* 展开 'scriptserver' 章节
+	* 将参数 'instances' 从 0 改为 1
+	* 打开 'Landscape' 页签, 在 'scriptserver' 上点击右键菜单 'Reconfigure Service' 
 
+* 6 安装 Product_920.003.00_CD_1442273_HANA
 
-**可选**
-> 手工启动 HANA 服务
+```
+hana-demo1:/hana/DATA_UNITS # cd Product_920.003.00_CD_1442273_HANA
+hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/ServerComponents # chmod +x install
+hana-demo1:/hana/DATA_UNITS/Product_920.003.00_CD_1442273_HANA/Packages.Linux/ServerComponents # ./install
+
+```
+
+| | |
+|---|---|
+|Installation Folder|/usr/sap/SAPBusinessOne|
+|Network Address|IP Address: 192.168.1.44|
+|Port Number|40000|
+|Site User Password|
+|Specify Security Certificate|Use a self-signed certificate|
+|SAP HANA Server| localhost|
+|SLD Schema Name|SLDData|
+|Database User Name|SYSTEM|
+|Password| |
+|Port| 30015|
+|Restart Database Server|Automatic Restart|
+|Backup Folder|/hana/shared/backup.service/backups|
+|Log File Folder|/hana/shared/backup.service/logs|
+|Working Folder|/tmp/backup.service|
+|Maximum Backup Folder Size(MB)| |
+|Compress company schema exports|False |
+|Windows Domain User Authenticaiton (Single Sign-On)|Do not need domain user authentication|
+
+> 注意
+> 若没有配置 Script Server 直接安装 SAP Business One, 会出现以下警告
+> Warning: The script server is not running. Start the script server before proceeding (see the Administrator's Guid for details)
+
+* 手工启动 HANA 服务 (可选)
 
 ```
 # su - db1adm
+hana-demo1:/usr/sap/DB1/HDB00> HDB stop
 hana-demo1:/usr/sap/DB1/HDB00> HDB start
 ```
 
 ---
 
+### 检查 SUSE 上安装 SAP HANA PLATFORM EDIT.1.0 FOR B1
+
+* 管理 HANA
+http://192.168.1.44:8000/sap/hana/xs/formLogin/login.html?x-sap-origin-location=%2Fsap%2Fhana%2Fadmin%2Fcockpit%2F
+
+* 管理 B1
+https://192.168.1.44:40000/ControlCenter/
+
+---
+
 ## 安装 Windows Server [Install-Windows-Server]
+
+---
+
+### 准备安装 SAP B1 9.2 for HANA（Product_920.003.00_CD_1442273_HANA）
+
+将 51050324 解压缩后, 再将 Product_920.003.00_CD_1442273_HANA.rar 解压至 F:\B1_9.2_onHANA\51050324
+
+* JDK 1.6 / 1.7
+http://www.oracle.com/technetwork/java/javase/archive-139210.html
 
 ### 安装 HANA Client for Windows
 
-
-
-### 安装 SAP B1 9.2 for HANA
+### 准备安装 SAP B1 9.2 for HANA
 在 Windows Server 上, 安装 SAP B1 9.2 for HANA.
 将 51050324 解压缩后, 再将 Product_920.003.00_CD_1442273_HANA.rar 解压至 F:\B1_9.2_onHANA\51050324
 
@@ -284,15 +341,27 @@ http://www.oracle.com/technetwork/java/javase/archive-139210.html
 > **注意**
 > 32 位和 64 位两个版本都要安装
 
-* HANA Studio
+### 安装 Windows 下的 HANA Studio 
 
-* SAP B1 Client for HANA
+### 安装 Windows 下的 SAP B1 9.2 for HANA
+F:\B1_9.2_onHANA\51050324\Setup.exe
+
+> 参见以下截屏
+
+### 安装 SAP B1 Client for HANA
 
 访问以下两个路径安装 32位和 64位 B1 客户端:
 \\192.168.1.44\b1_shf\Client, \\192.168.1.44\b1_shf\Client.x64
 
-* 安装 安装 SAP B1 9.2 for HANA
-F:\B1_9.2_onHANA\51050324\Setup.exe
+--- 
+
+## 安装后的工作
+
+### 初始化 B1 分析平台
+
+访问 Analytics Platform, https://192.168.1.44:40000/Enablement/
+
+选择 公司"OEC Computers", 点击"初始化"按钮
 
 ---
 
@@ -318,6 +387,12 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 
 ---
 
+### 重启 Linux 下的 SAP Business One 服务
+如果以下的服务发生错误, 你需要重新启动 server tools:· SLD service· License service· SBO Mailer service· Analytics Platform service (SAP Business One analytics powered by SAP HANA) NoteFor release 8.82 as well as release 9.0 PL10 and lower, you can stop and start the analytics platform service using the following commands:o Stop:/etc/init.d/b1adstopo Start:/etc/init.d/b1adstartTo restart the server tools, log on to the Linux server as root or the <sid>adm user (for example, ndbadm) andthen run the following command:/etc/init.d/sapb1servertools restartIn addition, to stop or start the server tools, run the following commands respectively:· /etc/init.d/sapb1servertoolsstop 
+· /etc/init.d/sapb1servertoolsstart
+
+---
+
 ## 设置 HANA Studio 客户端
 
 
@@ -325,120 +400,127 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 
 ## 安装过程截屏 (SUSE Linux) [SUSE-ScreenShot]
 
-![title](10-SUSE_Install/SUSE_Install_01.jpg)
-![title](10-SUSE_Install/SUSE_Install_02.jpg)
-![title](10-SUSE_Install/SUSE_Install_03.jpg)
-![title](10-SUSE_Install/SUSE_Install_04.jpg)
-![title](10-SUSE_Install/SUSE_Install_05.jpg)
-![title](10-SUSE_Install/SUSE_Install_06.jpg)
-![title](10-SUSE_Install/SUSE_Install_07.jpg)
-![title](10-SUSE_Install/SUSE_Install_08.jpg)
-![title](10-SUSE_Install/SUSE_Install_09.jpg)
-![title](10-SUSE_Install/SUSE_Install_10.jpg)
-![title](10-SUSE_Install/SUSE_Install_11.jpg)
-![title](10-SUSE_Install/SUSE_Install_12.jpg)
-![title](10-SUSE_Install/SUSE_Install_13.jpg)
-![title](10-SUSE_Install/SUSE_Install_14.jpg)
-![title](10-SUSE_Install/SUSE_Install_15.jpg)
-![title](10-SUSE_Install/SUSE_Install_16.jpg)
-![title](10-SUSE_Install/SUSE_Install_17.jpg)
-![title](10-SUSE_Install/SUSE_Install_18.jpg)
-![title](10-SUSE_Install/SUSE_Install_19.jpg)
-![title](10-SUSE_Install/SUSE_Install_20.jpg)
-![title](10-SUSE_Install/SUSE_Install_21.jpg)
-![title](10-SUSE_Install/SUSE_Install_22.jpg)
-![title](10-SUSE_Install/SUSE_Install_23.jpg)
-![title](10-SUSE_Install/SUSE_Install_24.jpg)
-![title](10-SUSE_Install/SUSE_Install_25.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_01.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_02.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_03.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_04.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_05.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_06.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_07.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_08.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_09.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_10.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_11.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_12.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_13.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_14.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_15.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_16.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_17.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_18.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_19.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_20.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_21.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_22.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_23.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_24.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/suse_install_25.jpg)
 
 ---
 
-![title](20-HANA_PLATFORM/10-Preparation/DNS%20Configuration_01.png)
-![title](20-HANA_PLATFORM/10-Preparation/DNS%20Configuration_02.png) 
-![title](20-HANA_PLATFORM/10-Preparation/DNS%20Configuration_03.png) 
+## 安装过程截屏 (HANA Platform Edition) [HANA-Platform-Edit-ScreenShot]
 
----
+### DNS 配置 [HANA-DNS-ScreenShot]
 
-![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-01.jpg) 
-![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-02.jpg) 
-![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-03.jpg) 
-![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-04.jpg) 
-![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-05.jpg) 
-![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-06.jpg) 
-![title](20-HANA_PLATFORM/2010-HDB_SERVER_LINUX_X86_64/HANA-SERVIER-INSTALL-07.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/dns-configuration_01.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/dns-configuration_02.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/dns-configuration_03.png)
 
----
+### 在 SUSE 上安装 HANA 客户端 [HANA-Client-ScreenShot]
 
-![title](20-HANA_PLATFORM/2010-HDB_CLIENTONSERVER_LINUX_X86_64/HANA-CLIENT-INSTALL-01.jpg)
-![title](20-HANA_PLATFORM/2010-HDB_CLIENTONSERVER_LINUX_X86_64/HANA-CLIENT-INSTALL-02.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-client-install-01.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-client-install-02.jpg)
 
----
+### 在 SUSE 上安装 HANA Server [HANA-Server-ScreenShot]
 
-![title](20-HANA_PLATFORM/AFL/AFL_01.png)
-![title](20-HANA_PLATFORM/AFL/AFL_02.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-servier-install-01.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-servier-install-02.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-servier-install-03.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-servier-install-04.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-servier-install-05.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-servier-install-06.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/hana-servier-install-07.jpg)
 
----
+### 在 SUSE 上安装 AFL [HANA-AFL-ScreenShot]
 
-![title](20-HANA_PLATFORM/Studio/Studio-01.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-02.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-03.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-04.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-05.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-06.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-07.jpg)
-![title](20-HANA_PLATFORM/Studio/Studio-08.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-09.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-10.jpg) 
-![title](20-HANA_PLATFORM/Studio/Studio-11.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/afl_01.png)
+![title](http://robinfeng.files.wordpress.com/2016/04/afl_02.png) 
 
----
+### 在 SUSE 上安装 Studio [HANA-Studio-ScreenShot]
 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_01.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_02.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_03.jpg)
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_04.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_05.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_06.jpg)
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_07.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_08.jpg)
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_09.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_10.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_11.jpg)
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_12.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_13.jpg)
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_14.jpg) 
-![title](20-HANA_PLATFORM/SAP_B1_9.2/SAP_B1_9.2_15.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-01.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-02.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-03.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-04.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-05.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-06.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-07.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-08.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-09.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-10.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/studio-11.jpg)
+
+### 在 SUSE 上安装 SAP Business One 9.2 [HANA-SBO-ScreenShot]
+
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_01.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_02.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_03.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_04.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_05.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_06.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_07.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_08.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_09.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_10.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_11.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_12.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_13.jpg)
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_14.jpg) 
+![title](http://robinfeng.files.wordpress.com/2016/04/sap_b1_9-2_15.jpg)
 
 ---
 
 ## 安装过程截屏 (Windows Server) [Windows-ScreenShot]
 
-![title](30-WINDOW_SERVER_SBO9.2/3010-HANA_Client_WINDOWS/3010-HANA-CLIENT-WINDOWS_01.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3010-HANA_Client_WINDOWS/3010-HANA-CLIENT-WINDOWS_02.png)
+### 在 Windows 上安装 HANA 客户端 [Windows-HANA-Client-ScreenShot]
 
----
+![title](http://robinfeng.files.wordpress.com/2016/04/3010-hana-client-windows_01.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/3010-hana-client-windows_02.png)
 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_01.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_02.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_03.png)
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_04.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_05.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_06.png)
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_07.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_08.png)
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_09.png)
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_10.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_11.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_12.png)
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_13.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_14.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_15.png)
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_16.png) 
-![title](30-WINDOW_SERVER_SBO9.2/3020-HANA-WINDOWS-SERVER/30-WINDOWS_SERVER_SBO9.0_17.png)
+### 在 Windows 上安装 HANA SAP Business One 9.2 [Windows-HANA-SBO-ScreenShot]
+
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_01.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_02.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_03.png)
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_04.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_05.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_06.png)
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_07.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_08.png)
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_09.png)
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_10.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_11.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_12.png)
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_13.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_14.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_15.png)
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_16.png) 
+![title](http://robinfeng.files.wordpress.com/2016/04/30-windows_server_sbo9-0_17.png)
 
 
-注意：
-1、若客户机需要通过服务器名连接SAP HANA Studio，必须先配置HOST文件。C:\Windows\System32\drivers\etc
+> 注意：
+> 1、若客户机需要通过服务器名连接SAP HANA Studio，必须先配置HOST文件。C:\Windows\System32\drivers\etc
+
 ---
 
 ## 遇到过的问题 [Install-Issues]
@@ -456,6 +538,18 @@ SAP HANA Studio > DB1 > 右键菜单 > Start...
 * SUSE 服务器和 Windows 服务器的时间得保持同步, 差异不得大于 180 秒
 
 * 配置 Script server
+
+* Backup Service 安装失败
+
+* 不要安装 SAP B1 Analytics on SAP HANA
+
+---
+
+## 参考:
+
+[How to install SAP Business One 9.1, version for SAP HANA](https://www.youtube.com/watch?v=vTTaKC_gaUM)
+
+[SAP B1 on SCN](http://scn.sap.com/community/business-one)
 
 ---
 
